@@ -1,0 +1,8 @@
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.AssemblyInfoInputs.cache
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.AssemblyInfo.cs
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.csproj.CoreCompileInputs.cache
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.RazorAssemblyInfo.cache
+C:\Users\EVOTECH SOLUTIONS\source\repos\JOKESWEBAPP\JOKESWEBAPP\obj\Debug\net8.0\JOKESWEBAPP.RazorAssemblyInfo.cs

@@ -1,0 +1,139 @@
+﻿@model IEnumerable<JOKESWEBAPP.Models.Jokes>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@* Simple CSS for liked state; move to site stylesheet if desired *@
+<style>
+    .liked {
+        font-weight: 600;
+        color: #198754; /* bootstrap success green */
+    }
+</style>
+
+@{
+    // Retrieve the set of joke IDs liked by the current user (populated by controller)
+    var likedSet = ViewBag.LikedJokeIds as System.Collections.Generic.HashSet<int> ?? new System.Collections.Generic.HashSet<int>();
+}
+
+<h1>Index</h1>
+
+<h4>Jokes</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <form asp-action="Create" asp-controller="Jokes" method="post">
+                @Html.AntiForgeryToken()
+                <div class="text-danger"></div>
+                <div class="form-group">
+                    <label for="JokeQuestion" class="control-label">JokeQuestion</label>
+                    <input name="JokeQuestion" id="JokeQuestion" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="JokeAnswer" class="control-label">JokeAnswer</label>
+                    <input name="JokeAnswer" id="JokeAnswer" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        }
+        else
+        {
+            <p><a href="/Identity/Account/Login">Log in to create a joke</a></p>
+        }
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+<section>
+    <h1>Jokes</h1>
+
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>Likes</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @foreach (var item in Model) {
+            <tr>
+                <td>@item.JokeQuestion</td>
+                <td>@item.JokeAnswer</td>
+                <td id="likes-@item.Id">@item.Likes</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        // Determine whether the current user already likes this joke
+                        var liked = likedSet.Contains(item.Id);
+
+                        <form class="like-form" method="post" asp-action="Like" asp-route-id="@item.Id" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            
+                            <button type="submit" class="btn btn-link @(liked ? "liked" : "")">@(liked ? "Unlike" : "Like")</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a href="/Identity/Account/Login">Log in to like</a>
+                    }
+                </td>
+            </tr>
+    }
+        </tbody>
+    </table>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (form.classList.contains('like-form')) {
+                e.preventDefault();
+                var url = form.getAttribute('action');
+                var formData = new FormData(form);
+
+                // Get anti-forgery token
+                var token = form.querySelector('input[name="__RequestVerificationToken"]').value;
+
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'RequestVerificationToken': token
+                    },
+                    body: formData
+                }).then(response => response.json())
+                  .then(data => {
+                      var idMatch = url.match(/\/(\d+)$/);
+                      var id = idMatch ? idMatch[1] : null;
+                      if (id) {
+                          var likesCell = document.getElementById('likes-' + id);
+                          if (likesCell) likesCell.textContent = data.likes;
+                          // Update button text and visual state based on whether the user now likes the joke
+                          var btn = form.querySelector('button');
+                          if (btn) {
+                              btn.textContent = data.liked ? 'Unlike' : 'Like';
+                              if (data.liked) btn.classList.add('liked'); else btn.classList.remove('liked');
+                          }
+                      }
+                  });
+            }
+        });
+    </script>
+}

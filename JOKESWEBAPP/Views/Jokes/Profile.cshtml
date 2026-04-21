@@ -1,0 +1,16 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h2>My Profile</h2>
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <p>You must <a href="/Identity/Account/Login">log in</a> to view your profile.</p>
+}
+else
+{
+    <p><strong>Email:</strong> @ViewBag.Email</p>
+    <p><strong>User ID:</strong> @ViewBag.UserId</p>
+}

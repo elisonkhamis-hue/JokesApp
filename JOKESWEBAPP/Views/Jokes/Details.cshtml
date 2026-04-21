@@ -1,0 +1,76 @@
+﻿@model JOKESWEBAPP.Models.Jokes
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Jokes</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.JokeQuestion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.JokeQuestion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.JokeAnswer)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.JokeAnswer)
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <h4>Comments</h4>
+    @if (ViewBag.Comments != null)
+    {
+        var comments = ViewBag.Comments as IEnumerable<JOKESWEBAPP.Models.JokeComment>;
+        if (comments != null && comments.Any())
+        {
+            <ul class="list-group mb-3">
+                @foreach (var comment in comments)
+                {
+                    <li class="list-group-item">
+                        <strong>@(comment.UserEmail ?? "Anonymous")</strong> 
+                        <span class="text-muted" style="font-size: 0.8em;">- @comment.CreatedAt.ToString("g")</span>
+                        <p class="mb-0">@comment.Content</p>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No comments yet. Be the first to comment!</p>
+        }
+    }
+</div>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="mt-4">
+        <h5>Add a Comment</h5>
+        <form asp-action="AddComment" asp-controller="Jokes" method="post">
+            <input type="hidden" name="jokeId" value="@Model.Id" />
+            <div class="form-group">
+                <textarea name="content" class="form-control" rows="3" required placeholder="Write your comment here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2">Submit Comment</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="mt-4">
+        <p><a href="/Identity/Account/Login">Log in</a> to add a comment.</p>
+    </div>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
